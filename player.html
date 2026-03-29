@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Lecture Streaming Player</title>
+
+<style>
+body{
+margin:0;
+background:#111;
+color:white;
+display:flex;
+height:100vh;
+font-family:Arial;
+}
+
+.sidebar{
+width:350px;
+background:#000;
+overflow:auto;
+}
+
+.video{
+padding:12px;
+cursor:pointer;
+border-bottom:1px solid #222;
+}
+
+.video:hover{
+background:#333;
+}
+
+.main{
+flex:1;
+}
+
+video{
+width:100%;
+height:100vh;
+background:black;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar" id="list"></div>
+
+<div class="main">
+<video id="video" controls autoplay></video>
+</div>
+
+<script>
+
+const lectures = [
+
+{
+title:"Class 001",
+url:"PASTE_LINK_1"
+},
+
+{
+title:"Class 002",
+url:"PASTE_LINK_2"
+},
+
+{
+title:"Class 003",
+url:"PASTE_LINK_3"
+}
+
+]
+
+const list=document.getElementById("list")
+const video=document.getElementById("video")
+
+lectures.forEach((lec,i)=>{
+
+const div=document.createElement("div")
+div.className="video"
+div.innerText=lec.title
+
+div.onclick=()=>{
+video.src=lec.url
+video.play()
+}
+
+list.appendChild(div)
+
+})
+
+video.src=lectures[0].url
+
+video.onended=()=>{
+
+let current=lectures.findIndex(l=>l.url==video.src)
+
+if(current<lectures.length-1){
+video.src=lectures[current+1].url
+video.play()
+}
+
+}
+
+</script>
+
+</body>
+</html>
